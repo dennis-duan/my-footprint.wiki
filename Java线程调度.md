@@ -30,10 +30,10 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
  
 10、关于这3个方法，有一个关键问题是：
 
-`public class ThreadA {`  
-    `public static void main(String[] args) {`  
-        `ThreadB b = new ThreadB(); // ThreadB status: new`  
-        `b.start(); // ThreadB status: runnable`  
+`public class ThreadA {`
+    `public static void main(String[] args) {`
+        `ThreadB b = new ThreadB(); // ThreadB status: new`
+        `b.start(); // ThreadB status: runnable`
         `synchronized (b) {`
             `try {`
                 `System.out.println("等待对象b完成计算。。。");`
