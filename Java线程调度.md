@@ -30,9 +30,9 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
  
 10、关于这3个方法，有一个关键问题是：
 
-`    obj.wait()`
-`    obj.notify()`
-`    obj.notifyAll()`
+`    obj.wait()`  
+`    obj.notify()`  
+`    obj.notifyAll()`  
 
 
 `
