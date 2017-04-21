@@ -1,4 +1,4 @@
-# Zookeeper
+### Zookeeper
 1、Server分成Leader、Follower和Observer三种角色，Leader通过选举产生，Observer不参与投票。  
 2、客户端可以连接任何一个Zookeeper实例，可以从任何一个实例上读取数据，但是只有Leader能够发起写操作，Follower接受到写请求，会forward到Leader让Leader进行广播通知。  
 3、每个Server上的数据都是完全一样的，通过zab协议来保证。  
@@ -6,7 +6,7 @@
 5、Server的ip列表在client端通过collections.shuffle打乱，然后从第一个开始依次连接。  
 6、Client与Server走nio，Server之间走tcp。  
 
-# Redis
+### Redis
 1、作为存储组件，必须要进行数据分片，所以自3.0开始，redis支持集群方式运行。  
 2、集群运行方式不使用哈希一致性，而使用哈希槽，将槽数固定为16834个，当增删节点时，只要将槽进行移动即可，避免了由于节点的变化而不得不重新计算存储位置的问题。  
 3、为了增强可用性，每一个主节点都至少拥有一个从节点，同时额外增加一些随机从节点，当某些普通从节点不可用时，这些随机从节点就可以动态顶上，以保证每个主节点都有从节点。如果主节点和相应的从节点都不可用时，整个集群将不可用。  
