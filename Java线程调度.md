@@ -1,13 +1,13 @@
-1、在Java程序中，JVM负责线程的调度。线程调度是指按照特定的机制为多个线程分配CPU的使用权。调度的模式有两种：分时调度和抢占式调度。分时调度是所有线程轮流获得CPU使用权，并平均分配每个线程占用CPU的时间；抢占式调度是根据线程的优先级别来获取CPU的使用权。JVM的线程调度模式采用了抢占式模式。  
+1、在Java程序中，JVM负责线程的调度。线程调度是指按照特定的机制为多个线程分配CPU的使用权。调度的模式有两种：分时调度和抢占式调度。分时调度是所有线程轮流获得CPU使用权，并平均分配每个线程占用CPU的时间；抢占式调度是根据线程的优先级别来获取CPU的使用权。JVM的线程调度模式采用了抢占式模式。
 
-2、Thread类实际上也是实现了Runnable接口的类。在启动的多线程的时候，需要先通过Thread类的构造方法Thread(Runnable target) 构造出对象，然后调用Thread对象的start()方法来运行多线程代码。实际上所有的多线程代码都是通过运行Thread的start()方法来运行的。因此，不管是扩展Thread类还是实现Runnable接口来实现多线程，最终还是通过Thread的对象的API来控制线程的，熟悉Thread类的API是进行多线程编程的基础。  
+2、Thread类实际上也是实现了Runnable接口的类。在启动的多线程的时候，需要先通过Thread类的构造方法Thread(Runnable target) 构造出对象，然后调用Thread对象的start()方法来运行多线程代码。实际上所有的多线程代码都是通过运行Thread的start()方法来运行的。因此，不管是扩展Thread类还是实现Runnable接口来实现多线程，最终还是通过Thread的对象的API来控制线程的，熟悉Thread类的API是进行多线程编程的基础。
 
-3、Java多线程涉及到2个问题，一个是线程的调度，另一个是线程的同步。  
+3、Java多线程涉及到2个问题，一个是线程的调度，另一个是线程的同步。
 
 4、线程的状态有：new、runnable、running、waiting、timed_waiting、blocked、dead。
 * 当执行new Thread(Runnable r)后，新创建出来的线程处于new状态，这种线程不可能执行。
 * 当执行thread.start()后，线程处于runnable状态，这种情况下只要得到CPU，就可以开始执行了。
-* runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。 
+* runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。
  
 running状态中的线程最为复杂，可能会进入runnable、waiting、timed_waiting、blocked、dead状态：  
 * 如果CPU调度给了别的线程，或者执行了Thread.yield()方法，则进入runnable状态，但是也有可能立刻又进入running状态。  
@@ -29,9 +29,11 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
 9、当提到同步（锁定）时，应该清楚是在哪个对象上同步（锁定）？ 
  
 10、关于这3个方法，有一个关键问题是：
+
 `    obj.wait()`
 `    obj.notify()`
 `    obj.notifyAll()`
+
 
 `
     public class ThreadA {
