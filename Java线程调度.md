@@ -4,7 +4,10 @@
 
 3、Java多线程涉及到2个问题，一个是线程的调度，另一个是线程的同步。  
 
-4、线程的状态有：new、runnable、running、waiting、timed_waiting、blocked、dead。当执行new Thread(Runnable r)后，新创建出来的线程处于new状态，这种线程不可能执行。当执行thread.start()后，线程处于runnable状态，这种情况下只要得到CPU，就可以开始执行了。runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。  
+4、线程的状态有：new、runnable、running、waiting、timed_waiting、blocked、dead。
+* 当执行new Thread(Runnable r)后，新创建出来的线程处于new状态，这种线程不可能执行。
+* 当执行thread.start()后，线程处于runnable状态，这种情况下只要得到CPU，就可以开始执行了。
+* runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。  
 running状态中的线程最为复杂，可能会进入runnable、waiting、timed_waiting、blocked、dead状态：  
 * 如果CPU调度给了别的线程，或者执行了Thread.yield()方法，则进入runnable状态，但是也有可能立刻又进入running状态。  
 * 如果执行了Thread.sleep(long)，或者thread.join(long)，或者在锁对象上调用object.wait(long)方法，则会进入timed_waiting状态。  
@@ -21,8 +24,14 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
 7、Thread.yield()方法作用是：暂停当前正在执行的线程对象，并执行其他线程。yield()应该做的是让当前运行线程回到可运行状态，以允许具有相同优先级的其他线程获得运行机会。因此，使用yield()的目的是让相同优先级的线程之间能适当的轮转执行。但是，实际中无法保证yield()达到让步目的，因为让步的线程还有可能被线程调度程序再次选中。结论：yield()从未导致线程转到等待/睡眠/阻塞状态。在大多数情况下，yield()将导致线程从运行状态转到可运行状态，但有可能没有效果。  
 
 8、另一个问题是线程的同步，这个我感觉比调度更加复杂一些。Java中每个对象都有一个“内置锁”，也有一个内置的“线程表”。当程序运行到非静态的synchronized方法上时，会获得与正在执行代码类的当前实例（this实例）有关的锁；当运行到同步代码块时，获得与声明的对象有关的锁。释放锁是指持锁线程退出了synchronized方法或代码块。当程序运行到synchronized同步方法或代码块时对象锁才起作用。一个对象只有一个锁。所以，如果一个线程获得该锁，就没有其他线程可以获得锁，直到第一个线程释放（或返回）锁。这也意味着任何其他线程都不能进入该对象上的synchronized方法或代码块，直到该锁被释放。  
-9、当提到同步（锁定）时，应该清楚是在哪个对象上同步（锁定）？  
+
+9、当提到同步（锁定）时，应该清楚是在哪个对象上同步（锁定）？ 
+ 
 10、关于这3个方法，有一个关键问题是：
+`obj.wait()`
+`obj.notify()`
+`obj.notifyAll()`
+
 `
     public class ThreadA {
     }
