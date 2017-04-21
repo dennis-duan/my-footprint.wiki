@@ -7,7 +7,8 @@
 4、线程的状态有：new、runnable、running、waiting、timed_waiting、blocked、dead。
 * 当执行new Thread(Runnable r)后，新创建出来的线程处于new状态，这种线程不可能执行。
 * 当执行thread.start()后，线程处于runnable状态，这种情况下只要得到CPU，就可以开始执行了。
-* runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。  
+* runnable状态的线程，会接受JVM的调度，进入running状态，但是具体何时会进入这个状态，是随机不可知的。 
+ 
 running状态中的线程最为复杂，可能会进入runnable、waiting、timed_waiting、blocked、dead状态：  
 * 如果CPU调度给了别的线程，或者执行了Thread.yield()方法，则进入runnable状态，但是也有可能立刻又进入running状态。  
 * 如果执行了Thread.sleep(long)，或者thread.join(long)，或者在锁对象上调用object.wait(long)方法，则会进入timed_waiting状态。  
@@ -28,9 +29,9 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
 9、当提到同步（锁定）时，应该清楚是在哪个对象上同步（锁定）？ 
  
 10、关于这3个方法，有一个关键问题是：
-`obj.wait()`
-`obj.notify()`
-`obj.notifyAll()`
+`    obj.wait()`
+`    obj.notify()`
+`    obj.notifyAll()`
 
 `
     public class ThreadA {
