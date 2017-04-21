@@ -35,7 +35,7 @@ running状态中的线程最为复杂，可能会进入runnable、waiting、time
 必须从同步环境内调用wait()、notify()、notifyAll()方法。只有拥有该对象的锁的线程，才能调用该对象上的wait()、notify()、notifyAll()方法。与每个对象具有锁一样，每个对象也可以有一个线程列表，他们等待来自该对象的通知。线程通过执行对象上的wait()方法获得这个等待列表。从那时候起，它不再执行任何其他指令，直到调用对象的notify()方法为止。如果多个线程在同一个对象上等待，则将只选择一个线程（不保证以何种顺序）继续执行。如果没有线程等待，则不采取任何特殊操作。
 
 11､下面贴几个代码实例，配合jstack命令说明一下。  
-Java代码
+Java代码  
     public class ThreadA {
         public static void main(String[] args) {
             ThreadB b = new ThreadB(); // ThreadB status: new
@@ -66,7 +66,8 @@ Java代码
             }
         }
     }
-jstack输出的结果是：
+
+jstack输出的结果是：  
     "main" prio=6 tid=0x00846800 nid=0x1638 waiting on condition [0x0092f000]
     java.lang.Thread.State: TIMED_WAITING (sleeping)
     at java.lang.Thread.sleep(Native Method)
@@ -77,7 +78,10 @@ jstack输出的结果是：
     java.lang.Thread.State: BLOCKED (on object monitor)
     at net.kyfxbl.lock.ThreadB.run(ThreadB.java:11)
     - waiting to lock <0x22a18a90> (a net.kyfxbl.lock.ThreadB)
+
 可以看到，主线程和新线程在同一个对象上锁定，主线程的方法里执行了Thread.sleep(60000)，因此进入了TIMED_WAITING状态，而新线程则进入BLOCKED状态。
+
+Java代码  
     public class ThreadA {
         public static void main(String[] args) {
             ThreadB b = new ThreadB();// ThreadB status: new
@@ -114,7 +118,8 @@ jstack输出的结果是：
             }
         }
     }
-jstack输出的结果是：
+
+jstack输出的结果是：  
     "main" prio=6 tid=0x00846800 nid=0x1684 in Object.wait() [0x0092f000]
     java.lang.Thread.State: WAITING (on object monitor)
     at java.lang.Object.wait(Native Method)
@@ -128,7 +133,10 @@ jstack输出的结果是：
     at java.lang.Thread.sleep(Native Method)
     at net.kyfxbl.lock.ThreadB.run(ThreadB.java:12)
     - locked <0x22a18b08> (a net.kyfxbl.lock.ThreadB)
+
 2个线程还是在同一个对象上同步，但这次主线程立刻执行了b.wait()方法，因此释放了对象b上的锁，自己进入了WAITING状态。接下来新线程得到了对象b上的锁，所以没有进入阻塞状态，紧接着执行Thread.sleep(60000)方法，进入了TIMED_WAITING状态。
+
+Java代码  
     public class ThreadA { 
         public static void main(String[] args) {
             ThreadB b = new ThreadB(); // ThreadB status: new
@@ -166,7 +174,8 @@ jstack输出的结果是：
             }
         }
     }
-jstack输出的结果是：
+
+jstack输出的结果是：  
     "main" prio=6 tid=0x00846800 nid=0x3ec in Object.wait() [0x0092f000]
     java.lang.Thread.State: BLOCKED (on object monitor)
     at java.lang.Object.wait(Native Method)
@@ -180,6 +189,7 @@ jstack输出的结果是：
     at java.lang.Thread.sleep(Native Method)
     at net.kyfxbl.lock.ThreadB.run(ThreadB.java:19)
     - locked <0x22a18ba0> (a net.kyfxbl.lock.ThreadB)
+
 当主线程执行b.wait()之后，就进入了WAITING状态，但是新线程执行notifyAll()之后，有一个瞬间主线程回到了RUNNABLE状态，但是好景不长，由于这个时候新线程还没有释放锁，所以主线程立刻进入了BLOCKED状态。
 
 12、当在对象上调用wait()方法时，执行该代码的线程立即放弃它在对象上的锁。然而调用notify()时，并不意味着这时线程会放弃其锁。如果线程仍然在完成同步代码，则线程在移出之前不会放弃锁。因此，只要调用notify()并不意味着这时该锁被释放。
