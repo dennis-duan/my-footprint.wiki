@@ -1,6 +1,6 @@
 1、HashMap是如何处理冲突的?  
 方案有很多种，最常用的是链地址法，即将所有关键字为同义词的记录存储在同一线性链表中，如下：  
-![](https://segmentfault.com/img/bVMfns?w=570&h=460)
+![](https://segmentfault.com/img/bVMfns?w=570&h=460)  
 HashMap是默认将元素插在链表尾的。
 
 2、LinkedHashMap  
